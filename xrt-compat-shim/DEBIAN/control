@@ -1,0 +1,24 @@
+Package: xrt
+Version: 2.21.75-1
+Architecture: amd64
+Section: libs
+Priority: optional
+Maintainer: queensone <queensone@users.noreply.github.com>
+Depends: libxrt2, libxrt-alveo2, libxrt-utils-alveo, xrt-xocl-dkms
+Description: compatibility shim for AMD Alveo platform packages
+ AMD's Alveo platform packages depend on a monolithic package named "xrt".
+ Ubuntu 26.04 ships the same runtime split across libxrt2, libxrt-alveo2,
+ libxrt-utils-alveo and xrt-xocl-dkms, so no package provides that name and
+ the platform .debs cannot be installed even though the runtime they need is
+ present and far newer than required.
+ .
+ This package ships no files. It declares the relationship truthfully: it
+ depends on the split packages that together ARE XRT 2.21.75.
+ .
+ The version is deliberately un-epoched. Ubuntu's packages carry epoch 1
+ (1:2.21.75+dfsg-4), and AMD's platform packages constrain xrt to << 3.
+ Under Debian version ordering an epoch dominates, so 1:2.21.75 compares
+ GREATER than 3 and an epoched shim would fail the upper bound:
+ .
+   dpkg --compare-versions 1:2.21.75+dfsg-4 lt 3   -> false
+   dpkg --compare-versions 2.21.75-1        lt 3   -> true
